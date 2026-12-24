@@ -9,6 +9,8 @@
   const state = {
     mode: 'local', // 'server' | 'local'
     baseUrl: '',
+    dbMode: '',
+    telegramEnabled: false,
     token: localStorage.getItem(storageKeys.adminToken) || '',
     activeTab: 'orders',
     orders: [],
@@ -70,17 +72,29 @@
     const text = document.getElementById('modeBadgeText');
     const banner = document.getElementById('localNoticeBanner');
     const logoutBtn = document.getElementById('logoutBtn');
+    const capBox = document.getElementById('serverCapabilitiesBox');
+    const capDb = document.getElementById('capDbMode');
+    const capTg = document.getElementById('capTelegram');
 
     if (state.mode === 'server') {
       badge.classList.add('server');
-      text.textContent = 'متصل بالسيرفر';
+      const dbLabel = state.dbMode === 'postgres' ? 'PostgreSQL / Supabase' : 'JSON محلي';
+      const tgLabel = state.telegramEnabled ? '• تليجرام ✓' : '';
+      text.textContent = `متصل بالسيرفر (${dbLabel}) ${tgLabel}`.trim();
       banner.style.display = 'none';
       logoutBtn.style.display = state.token ? 'inline-flex' : 'none';
+      if (capBox) {
+        capBox.style.display = 'block';
+        capDb.textContent = state.dbMode === 'postgres' ? 'PostgreSQL / Supabase (دائمة)' : 'ملف JSON محلي (احتياطي)';
+        capTg.textContent = state.telegramEnabled ? 'مفعّلة ✓' : 'غير مضبوطة';
+        capTg.style.color = state.telegramEnabled ? 'var(--success)' : 'var(--warning)';
+      }
     } else {
       badge.classList.remove('server');
       text.textContent = 'وضع محلي (المتصفح)';
       banner.style.display = 'flex';
       logoutBtn.style.display = 'none';
+      if (capBox) capBox.style.display = 'none';
     }
   }
 
@@ -89,11 +103,15 @@
     if (health.online) {
       state.mode = 'server';
       state.baseUrl = health.baseUrl;
+      state.dbMode = (health.info && health.info.dbMode) || 'json';
+      state.telegramEnabled = Boolean(health.info && health.info.telegramEnabled);
       setModeUI();
       await loadServerData();
     } else {
       state.mode = 'local';
       state.baseUrl = '';
+      state.dbMode = '';
+      state.telegramEnabled = false;
       setModeUI();
       document.getElementById('loginGate').style.display = 'none';
       document.getElementById('dashboardSection').style.display = 'block';
@@ -506,6 +524,39 @@
     settingsModal.classList.remove('open');
     await boot();
   });
+
+  const testTgBtn = document.getElementById('testTelegramBtn');
+  if (testTgBtn) {
+    testTgBtn.addEventListener('click', async () => {
+      if (state.mode !== 'server') {
+        toast('اربط السيرفر أولاً لاختبار تليجرام');
+        return;
+      }
+      if (!state.token) {
+        toast('سجّل دخول لوحة الإدارة أولاً');
+        return;
+      }
+      testTgBtn.disabled = true;
+      testTgBtn.textContent = 'جاري الإرسال...';
+      try {
+        const res = await fetch(`${state.baseUrl}/api/admin/telegram/test`, {
+          method: 'POST',
+          headers: authHeaders()
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          toast(data.message || 'تم إرسال إشعار الاختبار لتليجرام بنجاح!');
+        } else {
+          toast(data.error || 'تعذر إرسال الإشعار لتليجرام');
+        }
+      } catch {
+        toast('خطأ في الاتصال بالسيرفر');
+      } finally {
+        testTgBtn.disabled = false;
+        testTgBtn.textContent = 'إرسال إشعار تجريبي للتليجرام';
+      }
+    });
+  }
 
   const detailModal = document.getElementById('detailModal');
   document.getElementById('closeDetailBtn').addEventListener('click', () => detailModal.classList.remove('open'));

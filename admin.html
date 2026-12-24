@@ -178,6 +178,19 @@
           <input class="input" id="apiUrlInput" type="url" dir="ltr" placeholder="https://nova-api.onrender.com" />
           <small style="font-size:0.76rem;color:var(--ink-muted);display:block;margin-top:4px;">اتركه فارغاً للرجوع للتشغيل التلقائي أو الوضع المحلي.</small>
         </div>
+
+        <div id="serverCapabilitiesBox" style="background:var(--bg-page);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;font-size:0.82rem;margin-top:12px;display:none;">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <span>قاعدة البيانات:</span>
+            <strong id="capDbMode">—</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>إشعارات تليجرام:</span>
+            <strong id="capTelegram">—</strong>
+          </div>
+          <button class="btn btn-outline" id="testTelegramBtn" type="button" style="width:100%;margin-top:10px;">إرسال إشعار تجريبي للتليجرام</button>
+        </div>
+
         <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">
           <button class="btn btn-outline" id="clearApiUrlBtn" type="button">مسح والرجوع للمحلي</button>
           <button class="btn btn-dark" type="submit">حفظ والاتصال</button>

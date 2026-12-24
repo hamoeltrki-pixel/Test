@@ -1,7 +1,7 @@
 {
   "name": "nova-perfumes-server",
-  "version": "1.0.0",
-  "description": "Backend API and static server for NOVA Perfumes storefront and admin dashboard",
+  "version": "1.1.0",
+  "description": "Backend API (PostgreSQL/Supabase + JSON fallback + Telegram notifications) for NOVA Perfumes",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -10,7 +10,8 @@
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
   },
   "engines": {
     "node": ">=18.0.0"
