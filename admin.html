@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الإدارة | دار نوفا للعطور — NOVA Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <div class="admin-brand">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 2L23.8 16.2L38 20L23.8 23.8L20 38L16.2 23.8L2 20L16.2 16.2L20 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="2.8" fill="currentColor"/>
+        </svg>
+        <div>
+          <strong>لوحة إدارة نوفا</strong>
+          <small>الطلبات وبيانات العملاء المسجّلين</small>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <span class="mode-badge" id="modeBadge">
+          <span class="mode-dot"></span>
+          <span id="modeBadgeText">جاري الفحص...</span>
+        </span>
+        <button class="btn btn-ghost-light" id="openSettingsBtn" type="button">إعدادات السيرفر</button>
+        <button class="btn btn-ghost-light" id="refreshBtn" type="button">تحديث البيانات</button>
+        <button class="btn btn-ghost-light" id="logoutBtn" type="button" style="display:none;">تسجيل الخروج</button>
+        <a href="index.html" class="btn btn-gold">العودة للمتجر</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <!-- Server Login Gate (shown only when connected to live backend & not logged in) -->
+    <section class="login-gate" id="loginGate" style="display:none;">
+      <h2>دخول الإدارة</h2>
+      <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:20px;">
+        أدخل كلمة مرور لوحة الإدارة للوصول إلى قاعدة بيانات السيرفر.
+      </p>
+      <form id="adminLoginForm">
+        <div class="form-group" style="text-align:right;">
+          <label for="adminPasswordInput">كلمة المرور</label>
+          <input class="input" id="adminPasswordInput" type="password" required placeholder="أدخل كلمة المرور" autocomplete="current-password" />
+        </div>
+        <div class="login-error" id="loginError"></div>
+        <button class="btn btn-dark" style="width:100%;" type="submit">دخول</button>
+      </form>
+      <p style="font-size:0.78rem;color:var(--ink-muted);margin-top:16px;">
+        يتم ضبط كلمة المرور في السيرفر عبر المتغير <code>ADMIN_PASSWORD</code>.
+      </p>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section id="dashboardSection" style="display:none;">
+      <div class="notice-banner" id="localNoticeBanner" style="display:none;">
+        <span>
+          <strong>ملاحظة:</strong> تعرض هذه الصفحة حالياً البيانات المحفوظة محلياً في هذا المتصفح. لتجميع طلبات جميع العملاء من كل الأجهزة في قاعدة بيانات واحدة، اربط رابط سيرفر Node.js من «إعدادات السيرفر».
+        </span>
+        <button class="btn btn-outline" id="bannerSettingsBtn" type="button">ربط السيرفر</button>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي الطلبات</div>
+          <div class="kpi-value" id="kpiTotalOrders">0</div>
+          <div class="kpi-sub" id="kpiOrdersSub">من المتجر الإلكتروني</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">إجمالي المبيعات (بدون الملغي)</div>
+          <div class="kpi-value" id="kpiRevenue">0 ج.م</div>
+          <div class="kpi-sub">متوسط السلة يُحدّث تلقائياً</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">طلبات جديدة تحتاج متابعة</div>
+          <div class="kpi-value" id="kpiPending">0</div>
+          <div class="kpi-sub">بحالة «جديد»</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">العملاء المسجلون والاستشارات</div>
+          <div class="kpi-value" id="kpiLeads">0</div>
+          <div class="kpi-sub">من نموذج «سجّل بياناتك»</div>
+        </div>
+      </div>
+
+      <!-- Main Table Panel -->
+      <div class="panel">
+        <div class="panel-toolbar">
+          <div class="tabs" role="tablist">
+            <button class="tab-btn active" data-tab="orders" type="button">
+              الطلبات <span class="tab-count" id="tabOrdersCount">0</span>
+            </button>
+            <button class="tab-btn" data-tab="leads" type="button">
+              العملاء المسجلون <span class="tab-count" id="tabLeadsCount">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-filters">
+            <input class="input" id="searchInput" type="search" placeholder="بحث بالاسم، الهاتف، أو رقم الطلب..." />
+            <select class="select" id="statusFilter">
+              <option value="الكل">كل الحالات</option>
+              <option value="جديد">جديد</option>
+              <option value="قيد التجهيز">قيد التجهيز</option>
+              <option value="تم التوصيل">تم التوصيل</option>
+              <option value="ملغي">ملغي</option>
+            </select>
+            <button class="btn btn-outline" id="exportCsvBtn" type="button">تصدير Excel (CSV)</button>
+          </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div class="table-wrap" id="ordersTableWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>رقم الطلب</th>
+                <th>العميل والهاتف</th>
+                <th>المحافظة والعنوان</th>
+                <th>المنتجات</th>
+                <th>الإجمالي</th>
+                <th>الدفع</th>
+                <th>الحالة</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="ordersEmptyState" style="display:none;">
+            <h3>لا توجد طلبات حتى الآن</h3>
+            <p>أي طلب يُرسله العميل من المتجر سيظهر هنا فوراً بكل تفاصيله.</p>
+          </div>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="table-wrap" id="leadsTableWrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>المعرّف</th>
+                <th>الاسم</th>
+                <th>الهاتف / واتساب</th>
+                <th>البريد الإلكتروني</th>
+                <th>العائلة العطرية المفضلة</th>
+                <th>الملاحظات</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="leadsEmptyState" style="display:none;">
+            <h3>لا توجد بيانات عملاء مسجّلة حتى الآن</h3>
+            <p>أي عميل يملأ نموذج «سجّل بياناتك» في الموقع ستظهر بياناته هنا.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Server Settings Modal -->
+  <div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeSettingsBtn" type="button" aria-label="إغلاق">×</button>
+      <h3 id="settingsTitle">إعدادات الاتصال بالسيرفر</h3>
+      <p style="font-size:0.86rem;color:var(--ink-secondary);margin-bottom:18px;">
+        عند رفع مجلد <code>server/</code> على استضافة مثل Render أو Railway أو VPS، ضع رابط السيرفر هنا لحفظ وقراءة جميع الطلبات مباشرة من قاعدة البيانات.
+      </p>
+      <form id="settingsForm">
+        <div class="form-group">
+          <label for="apiUrlInput">رابط السيرفر (API Base URL)</label>
+          <input class="input" id="apiUrlInput" type="url" dir="ltr" placeholder="https://nova-api.onrender.com" />
+          <small style="font-size:0.76rem;color:var(--ink-muted);display:block;margin-top:4px;">اتركه فارغاً للرجوع للتشغيل التلقائي أو الوضع المحلي.</small>
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px;">
+          <button class="btn btn-outline" id="clearApiUrlBtn" type="button">مسح والرجوع للمحلي</button>
+          <button class="btn btn-dark" type="submit">حفظ والاتصال</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeDetailBtn" type="button" aria-label="إغلاق">×</button>
+      <h3 id="detailTitle">تفاصيل الطلب</h3>
+      <div id="detailContent" style="font-size:0.9rem;line-height:1.8;"></div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

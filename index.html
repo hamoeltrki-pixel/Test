@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نوفا للعطور | NOVA — أثرٌ يبقى بعد الرحيل</title>
+  <meta name="description" content="دار نوفا للعطور الفاخرة (NOVA). اكتشف تشكيلة عطور النيش المصممة بتركيز Extrait de Parfum، اطلب أونلاين مع شحن لجميع المحافظات." />
+  <meta property="og:title" content="نوفا للعطور | NOVA Perfumes" />
+  <meta property="og:description" content="عطور فاخرة صُمّمت لتروي حكايتك وتبقى في الذاكرة." />
+  <meta property="og:image" content="assets/nova-hero.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar">
+    شحن مجاني للطلبات فوق <strong>1,500 ج.م</strong> &nbsp;•&nbsp; استخدم كود <strong>NOVA10</strong> لخصم 10% على أول طلب
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand-mark" aria-label="نوفا للعطور - الرئيسية">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M20 2L23.8 16.2L38 20L23.8 23.8L20 38L16.2 23.8L2 20L16.2 16.2L20 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          <circle cx="20" cy="20" r="2.8" fill="currentColor"/>
+        </svg>
+        <div class="brand-wordmark">
+          <span class="brand-latin">NOVA</span>
+          <span class="brand-ar">دار نوفا للعطور</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="#collection">المجموعة</a>
+        <a href="#finder">اكتشف عطرك</a>
+        <a href="#brand">هوية نوفا</a>
+        <a href="#register">سجّل بياناتك</a>
+        <a href="#reviews">آراء العملاء</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="admin.html" class="admin-link-pill" id="headerAdminLink">لوحة الإدارة</a>
+        <button class="cart-trigger" id="openCartBtn" type="button" aria-label="فتح سلة التسوق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span>السلة</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="openMobileMenuBtn" type="button" aria-label="فتح القائمة">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <div class="mobile-nav-panel">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span class="brand-latin" style="font-size:1.25rem;">NOVA</span>
+        <button class="icon-close" id="closeMobileMenuBtn" type="button" aria-label="إغلاق القائمة">×</button>
+      </div>
+      <nav class="mobile-nav-links">
+        <a href="#collection">المجموعة</a>
+        <a href="#finder">اكتشف عطرك</a>
+        <a href="#brand">هوية نوفا</a>
+        <a href="#register">سجّل بياناتك</a>
+        <a href="#reviews">آراء العملاء</a>
+        <a href="admin.html" style="color:var(--gold-deep);font-weight:700;">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-eyebrow">MAISON DE PARFUM • EST. 2026</span>
+          <h1 class="hero-title">نوفا — أثرٌ يبقى<br />بعد الرحيل</h1>
+          <p class="hero-subtitle">
+            عطور نيش فاخرة مُستخلَصة من أنقى الزيوت الشرقية والفرنسية، صُمّمت بعناية لتعكس حضورك وترافق لحظاتك الاستثنائية بثبات يدوم طوال اليوم.
+          </p>
+          <div class="hero-cta-group">
+            <a href="#collection" class="btn btn-primary" id="heroShopBtn">تصفّح المجموعة</a>
+            <a href="#finder" class="btn btn-outline" id="heroFinderBtn">اعرف عطرك المثالي</a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-value">30%</div>
+              <div class="metric-label">تركيز زيت عطري نقي</div>
+            </div>
+            <div>
+              <div class="metric-value">+12 س</div>
+              <div class="metric-label">ثبات على البشرة والملابس</div>
+            </div>
+            <div>
+              <div class="metric-value">4.9/5</div>
+              <div class="metric-label">تقييم عملائنا</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-image-frame">
+            <img src="assets/nova-hero.jpg" alt="زجاجة عطر نوفا الفاخرة من الزجاج العنبري بغطاء أسود وذهبي" />
+          </div>
+          <div class="hero-caption-card">
+            <small>الإصدار الأيقوني • Extrait</small>
+            <strong>نوفا عنبر — 1,450 ج.م</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Pillars -->
+    <section class="pillars-strip" aria-label="مميزات نوفا">
+      <div class="container pillars-grid">
+        <div class="pillar-item">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+          </div>
+          <div>
+            <h3>زيوت طبيعية منتقاة</h3>
+            <p>مستوردة من غراس والشرق الأوسط</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+          </div>
+          <div>
+            <h3>ثبات وفوحان مضمون</h3>
+            <p>يستمر لأكثر من 12 ساعة</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/></svg>
+          </div>
+          <div>
+            <h3>تغليف هدايا فاخر</h3>
+            <p>مع بطاقة إهداء مخصّصة باسمك</p>
+          </div>
+        </div>
+        <div class="pillar-item">
+          <div class="pillar-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 17H3V7a1 1 0 0 1 1-1h11v11"/><path d="M15 9h4l3 4v4h-2"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/></svg>
+          </div>
+          <div>
+            <h3>شحن سريع لجميع المحافظات</h3>
+            <p>مع إمكانية الدفع عند الاستلام</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">المجموعة المختارة</span>
+            <h2 class="section-title">توقيعات نوفا العطرية</h2>
+            <p class="section-desc">خمس شخصيات عطرية متفرّدة صُمّمت بعناية لتناسب ذوقك ومناسباتك، متوفرة بحجمَي 50 مل و100 مل.</p>
+          </div>
+        </div>
+
+        <div class="catalog-controls reveal">
+          <div class="filter-tabs" role="tablist" aria-label="تصفية العطور">
+            <button class="filter-btn active" data-family="الكل" type="button">الكل</button>
+            <button class="filter-btn" data-family="شرقي" type="button">شرقي</button>
+            <button class="filter-btn" data-family="زهري" type="button">زهري</button>
+            <button class="filter-btn" data-family="عود" type="button">عود</button>
+            <button class="filter-btn" data-family="خشبي" type="button">خشبي</button>
+            <button class="filter-btn" data-family="منعش" type="button">منعش</button>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="catalogSearch" placeholder="ابحث بالاسم أو النفحة (عود، ورد...)" aria-label="البحث في العطور" />
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <!-- Discovery Set Banner -->
+        <div class="discovery-banner reveal">
+          <div class="discovery-gallery" aria-label="عطور مجموعة الاكتشاف">
+            <div class="discovery-vial"><img src="assets/nova-breeze.jpg" alt="نوفا بريز" /></div>
+            <div class="discovery-vial"><img src="assets/nova-rose.jpg" alt="نوفا روز" /></div>
+            <div class="discovery-vial"><img src="assets/nova-amber.jpg" alt="نوفا عنبر" /></div>
+            <div class="discovery-vial"><img src="assets/nova-noir.jpg" alt="نوفا نوار" /></div>
+            <div class="discovery-vial"><img src="assets/nova-oud.jpg" alt="نوفا عود" /></div>
+          </div>
+          <div class="discovery-content">
+            <span class="eyebrow" style="color:var(--gold-light);">تجربة مثالية قبل اختيار الحجم الكامل</span>
+            <h3>مجموعة الاكتشاف — 5 عطور × 10 مل</h3>
+            <p>
+              تضم جميع توقيعات نوفا الخمسة في علبة مخملية فاخرة لتختبر ثبات كل عطر على بشرتك قبل اقتناء زجاجتك المفضلة. خيار رائع للإهداء أيضاً.
+            </p>
+            <div class="discovery-price-row">
+              <div class="discovery-price">980 ج.م <del>1,250 ج.م</del></div>
+              <button class="btn btn-gold" id="addDiscoveryBtn" type="button">أضف المجموعة للسلة</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Fragrance Finder -->
+    <section class="section section-sand" id="finder">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">مستشار نوفا العطري</span>
+          <h2 class="section-title">اعرف عطرك المثالي في ثوانٍ</h2>
+          <p class="section-desc">اختر المناسبة والطابع المفضل لديك وسنرشّح لك أقرب عطر لشخصيتك من دار نوفا.</p>
+        </div>
+
+        <div class="finder-card reveal">
+          <div>
+            <div class="finder-step">
+              <span class="finder-label">1. متى ستستخدم العطر غالباً؟</span>
+              <div class="finder-options" data-finder-group="occasion">
+                <button class="finder-opt active" data-val="evening" type="button">سهرات ومناسبات مسائية</button>
+                <button class="finder-opt" data-val="daily" type="button">استخدام يومي وعمل</button>
+                <button class="finder-opt" data-val="special" type="button">مناسبة خاصة أو هدية</button>
+              </div>
+            </div>
+            <div class="finder-step">
+              <span class="finder-label">2. أي طابع عطري يجذبك أكثر؟</span>
+              <div class="finder-options" data-finder-group="vibe">
+                <button class="finder-opt active" data-val="warm" type="button">دافئ وعنبري</button>
+                <button class="finder-opt" data-val="luxurious" type="button">عود وفخامة شرقية</button>
+                <button class="finder-opt" data-val="floral" type="button">زهري وناعم</button>
+                <button class="finder-opt" data-val="bold" type="button">خشبي غامض</button>
+                <button class="finder-opt" data-val="fresh" type="button">منعش وحمضي</button>
+              </div>
+            </div>
+            <div class="finder-step">
+              <span class="finder-label">3. قوة الفوحان التي تفضّلها؟</span>
+              <div class="finder-options" data-finder-group="intensity">
+                <button class="finder-opt active" data-val="strong" type="button">قوي ولافت للأنظار</button>
+                <button class="finder-opt" data-val="balanced" type="button">متوازن وراقي</button>
+                <button class="finder-opt" data-val="light" type="button">هادئ ونقي</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="finder-result" id="finderResult"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Identity Showcase -->
+    <section class="section section-dark" id="brand">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow">الهوية البصرية للبراند</span>
+            <h2 class="section-title">قصة وهوية دار نوفا (NOVA)</h2>
+            <p class="section-desc">استُلهم اسم "نوفا" من النجم الساطع الذي يضيء السماء في لحظة استثنائية — تماماً كالعطر الذي يترك انطباعاً فورياً لا يُمحى.</p>
+          </div>
+        </div>
+
+        <div class="brand-grid reveal">
+          <div class="brand-card">
+            <div class="logo-showcase">
+              <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M20 2L23.8 16.2L38 20L23.8 23.8L20 38L16.2 23.8L2 20L16.2 16.2L20 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="20" cy="20" r="3" fill="currentColor"/>
+              </svg>
+              <span class="brand-latin">NOVA</span>
+              <span style="font-size:0.76rem;color:var(--gold-light);margin-top:4px;">دار نوفا للعطور</span>
+            </div>
+            <h3>الشعار والرمز</h3>
+            <p>نجمة رباعية هندسية ترمز للتألق والنقاء، متوازنة مع خط لاتيني كلاسيكي يجمع بين الفخامة الباريسية ودفء الشرق.</p>
+          </div>
+
+          <div class="brand-card">
+            <h3>لوحة الألوان الرسمية</h3>
+            <p>تناغم محسوب بين العاجي الدافئ والأسود العميق ولمسات الذهب العتيق ليعكس قيمة الزجاج والعنبر والعود.</p>
+            <div class="palette-swatches">
+              <div class="swatch" style="background:#FBF8F3;color:#181411;">
+                <span>عاجي دافئ</span><code>#FBF8F3</code>
+              </div>
+              <div class="swatch" style="background:#14110F;color:#F7F2EA;border:1px solid rgba(255,255,255,0.16);">
+                <span>فحمي داكن</span><code>#14110F</code>
+              </div>
+              <div class="swatch" style="background:#A68247;color:#FFFFFF;">
+                <span>ذهب عتيق</span><code>#A68247</code>
+              </div>
+              <div class="swatch" style="background:#F2ECE1;color:#181411;">
+                <span>رملي حريري</span><code>#F2ECE1</code>
+              </div>
+            </div>
+          </div>
+
+          <div class="brand-card">
+            <h3>الخطوط والوعد</h3>
+            <p style="font-family:var(--font-display);font-size:1.35rem;color:var(--gold-light);margin:14px 0;">
+              «نصنع عطراً يشبهك… ويبقى في ذاكرة من حولك.»
+            </p>
+            <p>
+              <strong>Amiri</strong> للعناوين الكلاسيكية، <strong>Cairo</strong> للوضوح والسهولة في القراءة، و<strong>Cormorant Garamond</strong> للحروف اللاتينية الراقية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Registration / Consultation -->
+    <section class="section" id="register">
+      <div class="container register-grid">
+        <div class="reveal">
+          <span class="eyebrow">نادي نوفا الخاص</span>
+          <h2 class="section-title">سجّل بياناتك أو اطلب استشارة عطرية مجانية</h2>
+          <p class="section-desc">
+            سجّل اسمك ورقمك لتصلك أحدث الإصدارات والعروض الحصرية، أو أخبرنا بنوع العطر الذي تحبه ليتواصل معك فريق نوفا ويرشّح لك الأنسب.
+          </p>
+          <ul class="register-perks">
+            <li><span class="perk-dot">✓</span><span>كود خصم <strong>NOVA10</strong> فوري على أول طلب من المتجر.</span></li>
+            <li><span class="perk-dot">✓</span><span>أولوية الحصول على الإصدارات المحدودة ومجموعات الهدايا.</span></li>
+            <li><span class="perk-dot">✓</span><span>حفظ بياناتك مباشرة في قاعدة بيانات السيرفر لعرضها في لوحة الإدارة.</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card reveal">
+          <form id="leadForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="leadName">الاسم بالكامل *</label>
+                <input class="form-control" id="leadName" name="name" type="text" required placeholder="مثال: أحمد محمد" />
+              </div>
+              <div class="form-group">
+                <label for="leadPhone">رقم الهاتف / واتساب *</label>
+                <input class="form-control" id="leadPhone" name="phone" type="tel" required placeholder="01012345678" dir="ltr" style="text-align:right;" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="leadEmail">البريد الإلكتروني (اختياري)</label>
+                <input class="form-control" id="leadEmail" name="email" type="email" placeholder="name@example.com" dir="ltr" style="text-align:right;" />
+              </div>
+              <div class="form-group">
+                <label for="leadFamily">العائلة العطرية المفضلة</label>
+                <select class="form-control" id="leadFamily" name="preferredFamily">
+                  <option value="شرقي / عنبر">شرقي / عنبر</option>
+                  <option value="عود ملكي">عود ملكي</option>
+                  <option value="زهري / ناعم">زهري / ناعم</option>
+                  <option value="خشبي / مسائي">خشبي / مسائي</option>
+                  <option value="منعش / يومي">منعش / يومي</option>
+                  <option value="أحتاج ترشيح">أحتاج ترشيح من نوفا</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="leadNotes">ملاحظاتك أو طلبك الخاص (اختياري)</label>
+              <textarea class="form-control" id="leadNotes" name="notes" placeholder="اكتب مثلاً: أبحث عن عطر هدية لمناسبة زفاف أو أريد تجربة مجموعة الاكتشاف..."></textarea>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="leadSubmitBtn" type="submit">تسجيل البيانات الآن</button>
+            <div class="server-status-bar" id="leadStatusBar">
+              <span class="status-dot" id="serverStatusDot"></span>
+              <span id="serverStatusText">جاري التحقق من اتصال السيرفر...</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section section-sand" id="reviews">
+      <div class="container">
+        <div class="section-header-center reveal">
+          <span class="eyebrow">تجارب حقيقية</span>
+          <h2 class="section-title">ماذا يقول عملاء نوفا؟</h2>
+        </div>
+
+        <div class="reviews-grid reveal">
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 نجوم">★★★★★</div>
+            <p class="review-text">«نوفا عنبر فاق كل توقعاتي. الثبات رهيب بيفضل على الجاكيت لليوم التاني، والتغليف يشبه براندات النيش العالمية.»</p>
+            <div class="review-author">
+              <strong>كريم الشافعي</strong>
+              <span>القاهرة • طلب نوفا عنبر 100 مل</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 نجوم">★★★★★</div>
+            <p class="review-text">«طلبت نوفا روز كهدية ووصل في نفس اليوم بتغليف أنيق جداً وبطاقة إهداء مكتوبة بذوق راقي. ريحته ناعمة وفخمة.»</p>
+            <div class="review-author">
+              <strong>سلمى عبد الرحمن</strong>
+              <span>الإسكندرية • طلبت نوفا روز 50 مل</span>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars" aria-label="5 نجوم">★★★★★</div>
+            <p class="review-text">«مجموعة الاكتشاف فكرة عبقرية، جربت الخمس عطور وبعدها طلبت نوفا عود بالحجم الكبير. جودة الزيوت ممتازة فعلاً.»</p>
+            <div class="review-author">
+              <strong>عمر حسام</strong>
+              <span>الجيزة • طلب مجموعة الاكتشاف + نوفا عود</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#home" class="brand-mark">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 2L23.8 16.2L38 20L23.8 23.8L20 38L16.2 23.8L2 20L16.2 16.2L20 2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              <circle cx="20" cy="20" r="2.8" fill="currentColor"/>
+            </svg>
+            <div class="brand-wordmark">
+              <span class="brand-latin" style="color:var(--ink-on-dark);">NOVA</span>
+              <span class="brand-ar" style="color:var(--gold-light);">دار نوفا للعطور</span>
+            </div>
+          </a>
+          <p>دار عطور مستقلة تمزج أصالة النفحات الشرقية برقيّ التركيبات العصرية لتصنع أثراً لا يُنسى.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>التسوّق</h4>
+          <ul>
+            <li><a href="#collection">جميع العطور</a></li>
+            <li><a href="#finder">مستشار العطور</a></li>
+            <li><a href="#collection">مجموعة الاكتشاف</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>عن نوفا</h4>
+          <ul>
+            <li><a href="#brand">الهوية البصرية</a></li>
+            <li><a href="#reviews">آراء العملاء</a></li>
+            <li><a href="#register">سجّل بياناتك</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>الإدارة والتواصل</h4>
+          <ul>
+            <li><a href="admin.html">لوحة الإدارة والطلبات</a></li>
+            <li><a href="#register">طلب استشارة مجانية</a></li>
+            <li><span>القاهرة، جمهورية مصر العربية</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 دار نوفا للعطور (NOVA). جميع الحقوق محفوظة.</span>
+        <span>متصل بنظام حفظ الطلبات وبيانات العملاء</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="سلة التسوق" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>سلة التسوق</h3>
+      <button class="icon-close" id="closeCartBtn" type="button" aria-label="إغلاق السلة">×</button>
+    </div>
+    <div class="shipping-progress" id="shippingProgressBox">
+      <span id="shippingProgressText">أضف منتجات بقيمة 1,500 ج.م للشحن المجاني</span>
+      <div class="progress-track"><div class="progress-fill" id="shippingProgressFill" style="width:0%;"></div></div>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="promo-row">
+        <input class="form-control" id="promoInput" type="text" placeholder="كود الخصم (مثال: NOVA10)" style="padding:8px 12px;" />
+        <button class="btn btn-outline btn-sm" id="applyPromoBtn" type="button">تطبيق</button>
+      </div>
+      <div class="summary-line"><span>المجموع الفرعي</span><span id="cartSubtotal">0 ج.م</span></div>
+      <div class="summary-line" id="discountLine" style="display:none;color:var(--success);"><span>الخصم</span><span id="cartDiscount">0 ج.م</span></div>
+      <div class="summary-line"><span>الشحن</span><span id="cartShipping">75 ج.م</span></div>
+      <div class="summary-line total"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
+      <button class="btn btn-primary btn-block" id="openCheckoutBtn" type="button">إتمام الطلب وحفظ البيانات</button>
+    </div>
+  </aside>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-panel">
+      <button class="icon-close modal-close" id="closeQvBtn" type="button" aria-label="إغلاق">×</button>
+      <div id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-panel" style="max-width:600px;">
+      <button class="icon-close modal-close" id="closeCheckoutBtn" type="button" aria-label="إغلاق">×</button>
+      <div class="checkout-body" id="checkoutContent">
+        <span class="eyebrow">تأكيد الطلب</span>
+        <h3 id="checkoutTitle" style="font-family:var(--font-display);font-size:1.85rem;margin-bottom:6px;">بيانات الشحن والتوصيل</h3>
+        <p style="font-size:0.88rem;color:var(--ink-secondary);margin-bottom:20px;">سيتم حفظ طلبك وبياناتك مباشرة لتظهر في لوحة الإدارة للتأكيد والشحن.</p>
+
+        <form id="checkoutForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coName">الاسم بالكامل *</label>
+              <input class="form-control" id="coName" required placeholder="مثال: محمود علي" />
+            </div>
+            <div class="form-group">
+              <label for="coPhone">رقم الهاتف *</label>
+              <input class="form-control" id="coPhone" type="tel" required placeholder="01012345678" dir="ltr" style="text-align:right;" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coGov">المحافظة *</label>
+              <select class="form-control" id="coGov" required>
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+                <option value="الدقهلية">الدقهلية</option>
+                <option value="الشرقية">الشرقية</option>
+                <option value="الغربية">الغربية</option>
+                <option value="القليوبية">القليوبية</option>
+                <option value="المنوفية">المنوفية</option>
+                <option value="أسيوط">أسيوط</option>
+                <option value="محافظة أخرى">محافظة أخرى</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="coPayment">طريقة الدفع</label>
+              <select class="form-control" id="coPayment">
+                <option value="الدفع عند الاستلام">الدفع عند الاستلام</option>
+                <option value="فودافون كاش / انستاباي">فودافون كاش / انستاباي</option>
+                <option value="بطاقة بنكية">بطاقة بنكية</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="coAddress">العنوان بالتفصيل *</label>
+            <input class="form-control" id="coAddress" required placeholder="الشارع، رقم العمارة، الدور / علامة مميزة" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="coEmail">البريد الإلكتروني (اختياري)</label>
+              <input class="form-control" id="coEmail" type="email" placeholder="name@example.com" dir="ltr" style="text-align:right;" />
+            </div>
+            <div class="form-group">
+              <label for="coNotes">ملاحظة / بطاقة إهداء</label>
+              <input class="form-control" id="coNotes" placeholder="اكتب رسالة الإهداء إن وجدت" />
+            </div>
+          </div>
+
+          <div style="background:var(--bg-sand);padding:12px 16px;border-radius:var(--radius-sm);display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
+            <span style="font-size:0.9rem;font-weight:600;">إجمالي الطلب المستحق:</span>
+            <strong id="coTotalPreview" style="font-size:1.15rem;color:var(--gold-deep);">0 ج.م</strong>
+          </div>
+
+          <button class="btn btn-primary btn-block" id="submitOrderBtn" type="submit">تأكيد وإرسال الطلب</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
